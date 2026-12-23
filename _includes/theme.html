@@ -1,0 +1,26 @@
+  <script>
+    // Dark from 19:00 to 7:00 local time, or whenever the system is set to dark.
+    // The button overrides this until the tab is closed.
+    (function () {
+      var root = document.documentElement, system = window.matchMedia('(prefers-color-scheme: dark)'), choice = null;
+      try { choice = sessionStorage.getItem('theme'); } catch (e) {}
+      function apply() {
+        var hour = new Date().getHours();
+        var theme = choice || (system.matches || hour >= 19 || hour < 7 ? 'dark' : 'light');
+        root.setAttribute('data-theme', theme);
+        var button = document.querySelector('.theme');
+        if (button) { button.hidden = false; button.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; button.setAttribute('aria-label', button.title); }
+      }
+      apply();
+      document.addEventListener('DOMContentLoaded', function () {
+        apply();
+        document.querySelector('.theme').addEventListener('click', function () {
+          choice = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          try { sessionStorage.setItem('theme', choice); } catch (e) {}
+          apply();
+        });
+      });
+      document.addEventListener('visibilitychange', apply);
+      setInterval(apply, 60000);
+    })();
+  </script>

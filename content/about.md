@@ -1,0 +1,5 @@
+I am an Intermediate Engineer in forestry and Head of Planning Office at Beijing Qingyuan Ecological Environment Co., Ltd., where I lead work on AI-assisted biodiversity monitoring and protected-area planning. My work connects field ecology with computer vision, large language models and AI agents, so that ecological data can better support conservation decisions.
+
+Trained as a plant ecologist, I study the distribution of plant species and communities and their responses to climate change. I received my M.S. in Ecology from the [University of Chinese Academy of Sciences](https://english.ucas.ac.cn/) (research at the [Institute of Applied Ecology, CAS](http://english.iae.cas.cn/), advised by [Prof. Jinghua Yu](https://iae.cas.cn/smy/kxyj/rcdw/202401/t20240103_6950825.html)), where I compiled a ~2,600-species plant distribution dataset for Northeast China.
+
+**Research interests:** **ecological informatics and AI for ecology** (species recognition, large language models, AI agents); biodiversity monitoring; plant biogeography; climate vulnerability of species and assemblages; protected-area conservation planning.

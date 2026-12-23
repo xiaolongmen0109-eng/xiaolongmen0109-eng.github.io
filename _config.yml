@@ -1,0 +1,33 @@
+# 网站基本信息。冒号后面要留一个空格；修改后等一两分钟，网页会自动更新。
+
+name: "Feifei Gao"
+tagline: "AI for ecology · Biodiversity & climate change · Conservation planning"
+location: "Beijing, China"
+portrait: "assets/portrait.jpg"
+
+# 浏览器标签页标题，以及搜索引擎和分享链接时显示的简介
+page_title: "Feifei Gao | Plant Ecologist"
+description: "Feifei Gao, ecologist: ecological informatics and AI for ecology, plant biodiversity, climate change and conservation planning."
+footer: "© 2026 Feifei Gao"
+
+# 姓名下方的链接。可用图标：mail github scholar file link
+# 需要哪个就去掉行首的 # 号，并填上真实网址
+links:
+  - { name: "Email", url: "mailto:gaofeifei19@mails.ucas.ac.cn", icon: mail }
+  - { name: "GitHub", url: "https://github.com/xiaolongmen0109-eng", icon: github }
+  # - { name: "Google Scholar", url: "https://scholar.google.com/citations?user=XXXX", icon: scholar }
+  # - { name: "ORCID", url: "https://orcid.org/0000-0000-0000-0000", icon: link }
+  # - { name: "CV", url: "assets/Feifei_Gao_CV.pdf", icon: file }
+
+# 栏目：调整行的顺序就能调整网页上的顺序；行首加 # 号可以隐藏一个栏目
+# style：text = 普通文字，timeline = 左边时间右边内容，projects = 点击展开
+# 可用图标：about experience projects publications conferences file scholar link
+sections:
+  - { title: "About", file: about.md, style: text, icon: about }
+  - { title: "Experience", file: experience.md, style: timeline, icon: experience }
+  - { title: "Projects", file: projects.md, style: projects, icon: projects }
+  - { title: "Publications", file: publications.md, style: text, icon: publications }
+  - { title: "Conferences", file: conferences.md, style: timeline, icon: conferences }
+
+# 以下是系统设置，一般不用改
+exclude: [content, README.md]

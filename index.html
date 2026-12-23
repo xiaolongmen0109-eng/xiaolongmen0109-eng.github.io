@@ -1,189 +1,85 @@
+---
+layout: null
+# 网页模板。改文字请编辑 content/ 里的文件和 _config.yml，见 README.md
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Feifei Gao | Plant Ecologist</title>
-  <meta name="description" content="Feifei Gao, ecologist: ecological informatics and AI for ecology, plant biodiversity, climate change and conservation planning.">
+  <title>{{ site.page_title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Feifei Gao | Plant Ecologist">
-  <meta property="og:description" content="Ecological informatics and AI for ecology, plant biodiversity and conservation planning.">
+  <meta property="og:title" content="{{ site.page_title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f9a72' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C4 10 9 4 20 4c0 11-6 16-15 15z'/%3E%3Cpath d='M4 21c2-5 5-8 10-11'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>
-    // Dark from 19:00 to 7:00 local time, or whenever the system is set to dark.
-    // The button overrides this until the tab is closed.
-    (function () {
-      var root = document.documentElement, system = window.matchMedia('(prefers-color-scheme: dark)'), choice = null;
-      try { choice = sessionStorage.getItem('theme'); } catch (e) {}
-      function apply() {
-        var hour = new Date().getHours();
-        var theme = choice || (system.matches || hour >= 19 || hour < 7 ? 'dark' : 'light');
-        root.setAttribute('data-theme', theme);
-        var button = document.querySelector('.theme');
-        if (button) { button.hidden = false; button.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; button.setAttribute('aria-label', button.title); }
-      }
-      apply();
-      document.addEventListener('DOMContentLoaded', function () {
-        apply();
-        document.querySelector('.theme').addEventListener('click', function () {
-          choice = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          try { sessionStorage.setItem('theme', choice); } catch (e) {}
-          apply();
-        });
-      });
-      document.addEventListener('visibilitychange', apply);
-      setInterval(apply, 60000);
-    })();
-  </script>
+{% include theme.html %}
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5c-4.500-4.800-7-8-7-11.500a7 7 0 0 1 14 0c0 3.500-2.500 6.700-7 11.500z"/><circle cx="12" cy="10" r="2.500"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></symbol>
-  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></symbol>
-  <symbol id="i-experience" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.500 7V5.500A1.500 1.500 0 0 1 10 4h4a1.500 1.500 0 0 1 1.500 1.500V7M3 12.500h18"/></symbol>
-  <symbol id="i-projects" viewBox="0 0 24 24"><path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15z"/><path d="M4 21c2-5 5-8 10-11"/></symbol>
-  <symbol id="i-publications" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3 4.500v14c4 0 7 .500 9 2 2-1.500 5-2 9-2v-14c-4 0-7 .500-9 2zM12 6.500v14"/></symbol>
-  <symbol id="i-conferences" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/></symbol>
-  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
-</svg>
+{% include icons.html %}
 <main>
 
 <header>
-  <img src="assets/portrait.jpg" alt="Portrait of Feifei Gao" width="88" height="110">
+  <img src="{{ site.portrait }}" alt="Portrait of {{ site.name | escape }}" width="88" height="110">
   <div>
-    <h1>Feifei Gao</h1>
-    <p class="tagline">AI for ecology &middot; Biodiversity &amp; climate change &middot; Conservation planning</p>
+    <h1>{{ site.name | escape }}</h1>
+    <p class="tagline">{{ site.tagline | escape }}</p>
     <p class="links">
-      <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Beijing, China</span>
-      <a href="mailto:gaofeifei19@mails.ucas.ac.cn"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
-      <a href="https://github.com/xiaolongmen0109-eng"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ site.location | escape }}</span>
+      {% for link in site.links %}<a href="{{ link.url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ link.icon }}"/></svg>{{ link.name | escape }}</a>
+      {% endfor %}
     </p>
   </div>
 </header>
 
 <nav aria-label="Sections">
-  <a href="#about">About</a>
-  <a href="#experience">Experience</a>
-  <a href="#projects">Projects</a>
-  <a href="#publications">Publications</a>
-  <a href="#conferences">Conferences</a>
-  <button class="theme" type="button" hidden><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  {% for section in site.sections %}<a href="#{{ section.title | slugify }}">{{ section.title | escape }}</a>
+  {% endfor %}<button class="theme" type="button" hidden><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
 </nav>
 
-<section id="about">
-  <h2><svg class="icon" aria-hidden="true"><use href="#i-about"/></svg>About</h2>
-  <p>
-    I am an Intermediate Engineer in forestry and Head of Planning Office at Beijing Qingyuan Ecological Environment Co., Ltd.,
-    where I lead work on AI-assisted biodiversity monitoring and protected-area planning. My work connects field ecology with
-    computer vision, large language models and AI agents, so that ecological data can better support conservation decisions.
-  </p>
-  <p>
-    Trained as a plant ecologist, I study the distribution of plant species and communities and their responses to climate change.
-    I received my M.S. in Ecology from the <a href="https://english.ucas.ac.cn/">University of Chinese Academy of Sciences</a>
-    (research at the <a href="http://english.iae.cas.cn/">Institute of Applied Ecology, CAS</a>, advised by <a href="https://iae.cas.cn/smy/kxyj/rcdw/202401/t20240103_6950825.html">Prof. Jinghua Yu</a>),
-    where I compiled a ~2,600-species plant distribution dataset for Northeast China.
-  </p>
-  <p><b>Research interests:</b> <b class="key">ecological informatics and AI for ecology</b> (species recognition, large language models, AI agents); biodiversity monitoring; plant biogeography; climate vulnerability of species and assemblages; protected-area conservation planning.</p>
-</section>
+{% capture newline %}
+{% endcapture %}
+{% assign h2 = newline | append: "## " %}
+{% assign h3 = newline | append: "### " %}
 
-<section id="experience">
-  <h2><svg class="icon" aria-hidden="true"><use href="#i-experience"/></svg>Experience</h2>
+{% for section in site.sections %}
+{% capture text %}{% include_relative content/{{ section.file }} %}{% endcapture %}
+{% assign text = text | prepend: newline %}
+<section id="{{ section.title | slugify }}">
+  <h2><svg class="icon" aria-hidden="true"><use href="#i-{{ section.icon }}"/></svg>{{ section.title | escape }}</h2>
+  {% if section.style == "projects" %}
+  {% assign groups = text | split: h2 %}
+  {% for group in groups offset:1 %}
+  {% assign items = group | split: h3 %}
+  <h3 class="group">{{ items[0] | strip | escape }}</h3>
+  <div class="projects">
+    {% for item in items offset:1 %}
+    {% assign lines = item | split: newline %}
+    {% assign heading = lines[0] | split: "|" %}
+    <details>
+      <summary><span class="title">{{ heading[1] | strip | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span><span class="date">{{ heading[0] | strip }}</span></summary>
+      <div class="detail">{{ item | remove_first: lines[0] | markdownify }}</div>
+    </details>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  {% elsif section.style == "timeline" %}
+  {% assign items = text | split: h2 %}
   <ul class="cv">
-    <li><span>2022&ndash;now</span><div>Head of Planning Office, Intermediate Engineer (Forestry), Beijing Qingyuan Ecological Environment Co., Ltd. Lead AI-assisted biodiversity monitoring and protected-area planning, from field assessment to expert review; 20+ plans and feasibility studies, 10+ projects accepted.</div></li>
-    <li><span>2019&ndash;2022</span><div>Graduate researcher, <a href="http://english.iae.cas.cn/">IAE-CAS</a>. Plant community ecology and species distributions in Northeast China.</div></li>
+    {% for item in items offset:1 %}
+    {% assign lines = item | split: newline %}
+    <li><span>{{ lines[0] | strip }}</span><div>{{ item | remove_first: lines[0] | markdownify }}</div></li>
+    {% endfor %}
   </ul>
+  {% else %}
+  {{ text | markdownify }}
+  {% endif %}
 </section>
+{% endfor %}
 
-<section id="projects">
-  <h2><svg class="icon" aria-hidden="true"><use href="#i-projects"/></svg>Projects</h2>
-  <h3>AI for ecology</h3>
-  <div class="projects">
-    <details>
-      <summary><span class="date">2023&ndash;now</span><span class="title">Large language models and AI agents for protected-area planning</span></summary>
-      <p><i>Project lead.</i> Protected-area plans must bring together field data, regulations and expert knowledge. I developed a knowledge-grounded framework that links survey data, standard tables and plan text, with defined evidence sources and prompts for each chapter, and a domain knowledge base of 165 laws and standards and 91 technical plans. It guides AI agents in evidence retrieval, table generation and drafting. The underlying planning system has supported 10+ plans and 30+ trained planners.</p>
-    </details>
-    <details>
-      <summary><span class="date">2026</span><span class="title">AI species recognition for camera-trap wildlife monitoring</span></summary>
-      <p><i>Project lead.</i> Camera traps produce far more images than experts can review by hand. This system combines an improved YOLO object-detection model with expert review to turn raw images into species monitoring data. I defined the target species and training data needs with the algorithm team, and designed the human-in-the-loop verification and the monitoring indicators. Applied in Changqing National Nature Reserve, Shaanxi.</p>
-    </details>
-    <details>
-      <summary><span class="date">2026</span><span class="title">Ecological digitization of the Fanjingshan biodiversity hotspot</span></summary>
-      <p><i>Project lead.</i> Integrated species records, specimens, 3D models and panoramic field scenes into one digital biodiversity platform, and designed the link between AI plant identification and curated species knowledge, making reserve data usable for both conservation and public science.</p>
-    </details>
-    <details>
-      <summary><span class="date">2025&ndash;2026</span><span class="title">Standardized digital data for field biodiversity surveys</span></summary>
-      <p><i>Lead.</i> Designed structured records for plot, transect and bird surveys, and rules for matching species names across classification systems, so that field data from different surveys can be compared and reused in analysis.</p>
-    </details>
-    <details>
-      <summary><span class="date">2026</span><span class="title">Digital tracing for pine wilt disease control</span></summary>
-      <p><i>Lead.</i> Designed a tracing framework that follows infected timber from survey and felling to transport and processing, closing data gaps in the control of this invasive forest disease.</p>
-    </details>
-  </div>
-  <h3>Biodiversity monitoring and conservation</h3>
-  <div class="projects">
-    <details>
-      <summary><span class="date">2025&ndash;2026</span><span class="title">Intelligent biodiversity monitoring in nature reserves</span></summary>
-      <p>Turned monitoring indicators and survey methods into practical designs for intelligent monitoring plots and long-term programs at Songshan and Baihuashan (Beijing) and Hongsongwa (Hebei).</p>
-    </details>
-    <details>
-      <summary><span class="date">2026</span><span class="title">Wildlife and biodiversity assessment</span></summary>
-      <p>Synthesized camera-trap and field survey evidence into assessments for the Kalamaili (Xinjiang) and Foping (Shaanxi) reserves, linking species records to conservation evaluation.</p>
-    </details>
-    <details>
-      <summary><span class="date">2022&ndash;2026</span><span class="title">Systematic planning for national nature reserves and wetlands</span></summary>
-      <p><i>Project lead.</i> Translated field assessments into conservation objectives and planning measures, including work on Luyashan (Shanxi), Xiaowutaishan (Hebei) and the Fangshan wetlands (Beijing). Completed reserve plans passed provincial and national expert review.</p>
-    </details>
-  </div>
-  <h3>Plant ecology and climate change</h3>
-  <div class="projects">
-    <details>
-      <summary><span class="date">2019&ndash;2022</span><span class="title">Plant diversity patterns in the forests of Northeast China</span></summary>
-      <p>Basic Science and Technology Special Program, Ministry of Science and Technology. Built a distribution dataset of ~2,600 vascular plant species, and identified biodiversity hotspots. This work supported the <i>Larix gmelinii</i> study and the two preprints listed below on climate vulnerability.</p>
-    </details>
-    <details>
-      <summary><span class="date">2019&ndash;2020</span><span class="title">Vegetation recovery after the catastrophic Greater Khingan fire</span></summary>
-      <p>Consultation project, Academic Divisions of the Chinese Academy of Sciences. Provided field evidence on vegetation recovery and forest succession for ecological restoration advice.</p>
-    </details>
-    <details>
-      <summary><span class="date">2018&ndash;2019</span><span class="title">Forest management and productivity of <i>Larix principis-rupprechtii</i></span></summary>
-      <p>Led community surveys in Chengde, Hebei, and analyzed the effects of management regimes on stand productivity.</p>
-    </details>
-  </div>
-</section>
-
-<section id="publications">
-  <h2><svg class="icon" aria-hidden="true"><use href="#i-publications"/></svg>Publications</h2>
-  <h3>Preprints</h3>
-  <ul class="pubs">
-    <li>Climate change traps: protecting plant species diversity in ecotones and low-latitude mountains. <i>Preprint</i>.</li>
-    <li>Beyond species loss: climate vulnerability of higher-order plant assemblages in Northeast China. <i>Preprint</i>.</li>
-  </ul>
-
-  <h3>Journal articles</h3>
-  <ul class="pubs">
-    <li><b>Gao F.</b>, Lai M., Li S., Zhao J., Liu C. (2026). Occurrence, damage and integrated control of the fall webworm (<i>Hyphantria cunea</i>). <i>Guonong Zhi You (Friends of Fruit Growers)</i>.</li>
-    <li>Wang T., Song Z., Zhao J., <b>Gao F.</b>, Xian F. (2025). Composition and distribution of wild vascular plants in Ningxia. <i>Ningxia Journal of Agriculture and Forestry Science and Technology</i>.</li>
-    <li>Bi Y., Liu C., Zhao J., <b>Gao F.</b>, Xu J. (2024). Construction and application of an auxiliary management system for comprehensive scientific surveys of nature protected areas in Yunnan Province. <i>Journal of West China Forestry Science</i>.</li>
-    <li>Zhang X., Chen C., <b>Gao F.</b>, Yuan S., Han S. (2022). Spatial distribution of <i>Larix gmelinii</i> forests in Northeast China and its response to climate change. <i><a href="https://www.cje.net.cn/">Chinese Journal of Ecology</a></i>, 41(6): 1041&ndash;1049. <a href="https://doi.org/10.13292/j.1000-4890.202205.009">doi:10.13292/j.1000-4890.202205.009</a></li>
-  </ul>
-  <p class="small">These journals publish in Chinese; titles are English translations.</p>
-
-  <h3>Other research contributions</h3>
-  <p>Data analysis and drafting (credited in the Acknowledgments) for: Xian F., Cao Z., Wang T. Plant community diversity and its influencing factors in the Jingxi Forest Farm, Beijing. <i>Forest Inventory and Planning</i>, accepted December 2026.</p>
-</section>
-
-<section id="conferences">
-  <h2><svg class="icon" aria-hidden="true"><use href="#i-conferences"/></svg>Conferences</h2>
-  <ul class="cv">
-    <li><span>2026</span><div><b>Participant</b>, 11th China Forestry Academic Conference, Changsha; AI-assisted protected-area planning</div></li>
-  </ul>
-</section>
-
-<footer>&copy; 2026 Feifei Gao</footer>
+<footer>{{ site.footer | escape }}</footer>
 </main>
 </body>
 </html>
