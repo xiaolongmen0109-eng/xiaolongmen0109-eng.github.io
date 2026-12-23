@@ -29,7 +29,7 @@ ul.pubs li { margin-bottom: 0.45rem; }
 ul.pubs li::marker { color: var(--accent); }
 
 ul.cv { list-style: none; margin: 0; padding: 0; }
-ul.cv li { display: flex; gap: 1rem; margin-bottom: 0.45rem; }
+ul.cv li { display: flex; gap: 1rem; margin-bottom: 0.6rem; }
 ul.cv span { flex: 0 0 6.5rem; color: var(--muted); }
 
 .small { font-size: 0.9rem; color: var(--muted); }
@@ -40,3 +40,4 @@ footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
   ul.cv li { flex-direction: column; gap: 0; }
   ul.cv span { flex-basis: auto; }
 }
+.key { color: var(--accent); }
